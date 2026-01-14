@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:med_alarm/controllers/alarm_controller.dart';
 import 'package:med_alarm/data/database.dart';
+import 'package:med_alarm/util/new_alarm_sheet.dart';
 import 'package:med_alarm/util/time_selector.dart';
 import '../util/alarm_tile.dart';
 
@@ -53,7 +54,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
       //add task button
       floatingActionButton: FloatingActionButton(
-        onPressed:() {} ,
+        onPressed:() {
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(20))
+            ),
+            builder: (_) => const AddAlarmSheet()
+          );
+        } ,
         backgroundColor: Colors.green,
         child: Icon(Icons.add),
       ),
