@@ -7,6 +7,7 @@ import 'package:med_alarm/data/database.dart';
 import 'package:med_alarm/util/new_alarm_sheet.dart';
 import 'package:med_alarm/util/time_selector.dart';
 import '../util/alarm_tile.dart';
+import 'package:med_alarm/services/notification_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -63,7 +64,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             builder: (_) => const AddAlarmSheet()
           );
+          //NotificationService().scheduleAfterSeconds();
         } ,
+
         backgroundColor: Colors.green,
         child: Icon(Icons.add),
       ),
